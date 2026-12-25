@@ -38,3 +38,4 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(440px,94vw);margin:aut
 .drop .col.src{outline:4px dashed var(--tang)}
 @media(max-width:1000px){.desk{display:flex;flex-direction:column;padding:8px;gap:8px}.mid{order:-1}.peg{display:none}.top{padding:7px 10px}.logo{width:42px}.rig{width:220px;align-self:center}.tabs button{flex:1}.pane{border-radius:0 0 12px 12px;padding:8px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}.chips button{white-space:nowrap}.samples{max-width:320px}.pad span{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.pad span{visibility:hidden}}
