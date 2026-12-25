@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스프라이트 홉 — 그림 한 장을 걷고 뛰는 투명 스프라이트 시트로 (Google AI Studio · Gemini)</title>
+<meta name="description" content="사진이나 스케치 한 장을 걷기·달리기·점프 애니메이션이 있는 투명 스프라이트 시트로 바꾸는 무료 웹 도구. PNG, JSON, GIF 저장, 바로 달려 보기, 말로 동작을 만드는 Gemini 기능. 설치 없음, 한국어/영어.">
+<meta name="keywords" content="스프라이트 시트, 스프라이트 만들기, 픽셀아트 변환, 게임 캐릭터 애니메이션, 투명 PNG, GIF 만들기, Google AI Studio, Gemini API, sprite sheet generator, image to sprite">
+<link rel="canonical" href="https://djai32521.github.io/Sprite_Hop/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스프라이트 홉 — 그림 한 장이 걷고 뜁니다">
+<meta property="og:description" content="사진·스케치를 투명 스프라이트 시트로. PNG·JSON·GIF 저장, 바로 달려 보기.">
+<meta property="og:url" content="https://djai32521.github.io/Sprite_Hop/">
+<meta property="og:image" content="https://djai32521.github.io/Sprite_Hop/og.png">
+<meta name="theme-color" content="#2b2140">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232b2140'/><path d='M4 23Q10 4 16 23Q22 9 28 23' fill='none' stroke='%23ffb84d' stroke-width='3.5' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"스프라이트 홉 (Sprite Hop)","url":"https://djai32521.github.io/Sprite_Hop/","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":["ko","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"사진이나 스케치를 움직이는 투명 스프라이트 시트로 바꾸는 브라우저 도구. Google AI Studio의 Gemini API로 말로 설명한 동작을 만들 수 있습니다."}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg class="logo" viewBox="0 0 64 26" aria-hidden="true"><path d="M3 23Q14 -8 25 23Q35 3 45 23Q53 12 61 23" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="14" cy="8" r="5" fill="#ff8a3d"/></svg><h1 data-i18n="appName">스프라이트 홉</h1></div>
+  <div class="peg" aria-hidden="true"><i></i><b></b><i></i></div>
+  <div class="tools"><span id="demoBadge" class="badge" hidden>DEMO</span><button id="langBtn" class="btn ghost">EN</button><button id="keyBtn" class="btn ghost" data-i18n="apiKey">API 키</button></div>
+</header>
+<main class="desk">
+  <section class="col src">
+    <h2 data-i18n="srcTitle"></h2>
+    <div class="samples" id="samples"></div>
+    <div class="two"><label class="btn"><input type="file" id="fileIn" accept="image/*" hidden><span data-i18n="open"></span></label><button class="btn" id="drawBtn" data-i18n="drawBtn"></button></div>
+    <div class="rig"><canvas id="rigCv" width="300" height="300"></canvas></div>
+    <p class="note"><b id="rigInfo"></b> <span data-i18n="rigHint"></span></p>
+    <label class="rng"><span data-i18n="tol"></span><input type="range" id="tol" min="8" max="110" value="40"><output></output></label>
+    <label class="chk"><input type="checkbox" id="holes" checked><span data-i18n="holes"></span></label>
+    <label class="chk"><input type="checkbox" id="flip"><span data-i18n="flip"></span></label>
+    <button class="btn wide" id="aiRig" data-i18n="aiRig"></button>
+    <div class="card" id="card" hidden></div>
+  </section>
+  <section class="mid">
+    <div class="tabs" role="tablist"><button data-tab="anim" role="tab" data-i18n="tabAnim"></button><button data-tab="play" role="tab" data-i18n="tabPlay"></button></div>
+    <div class="pane" data-pane="anim">
+      <div class="stage"><canvas id="stage" width="960" height="440"></canvas><div class="busy" id="busy" hidden></div><div class="over"><button class="btn sm" id="ppBtn"></button><button class="btn sm" id="onionBtn" aria-pressed="false" data-i18n="onion"></button></div></div>
+      <div class="chips" id="chips"></div>
+      <div class="strip" id="strip"></div>
+      <form class="ask" id="ask"><input id="askIn" autocomplete="off" maxlength="120" data-i18n-ph="aiPh"><button class="btn primary" data-i18n="aiMotion"></button></form>
+      <div class="hints" id="hints"></div>
+    </div>
+    <div class="pane" data-pane="play" hidden>
+      <div class="stage"><canvas id="world" width="960" height="440" tabindex="0"></canvas></div>
+      <div class="pad"><button data-k="ArrowLeft" aria-label="left">◀</button><button data-k="ArrowRight" aria-label="right">▶</button><span data-i18n="playHelp"></span><button data-k="KeyX" aria-label="dash">✦</button><button data-k="Space" aria-label="hop">▲</button></div>
+    </div>
+  </section>
+  <section class="col out">
+    <h2 data-i18n="styleTitle"></h2>
+    <div class="two"><label class="lbl"><span data-i18n="size"></span><select id="size"><option>32</option><option>48</option><option>64</option><option selected>96</option><option>128</option><option>192</option><option>256</option></select></label><label class="lbl"><span data-i18n="frames"></span><select id="frames"><option>4</option><option>6</option><option selected>8</option><option>12</option></select></label></div>
+    <label class="chk"><input type="checkbox" id="pixel"><span data-i18n="pixel"></span></label>
+    <label class="rng" id="colWrap"><span data-i18n="colors"></span><input type="range" id="colors" min="3" max="24" value="10"><output></output></label>
+    <div class="line"><label class="chk"><input type="checkbox" id="outline"><span data-i18n="outline"></span></label><input type="color" id="outCol" value="#2b2140" aria-label="outline color"></div>
+    <label class="rng"><span data-i18n="speed"></span><input type="range" id="speed" min="2" max="24" value="10"><output></output></label>
+    <h2 data-i18n="sheetTitle"></h2>
+    <div class="picks" id="picks"></div>
+    <div class="sheet"><canvas id="sheetCv"></canvas></div><p class="note" id="sheetInfo"></p>
+    <div class="exp"><button class="btn dark wide" id="pngBtn" data-i18n="png"></button><div class="two"><button class="btn" id="jsonBtn" data-i18n="json"></button><button class="btn" id="gifBtn" data-i18n="gif"></button></div></div>
+    <button class="btn wide thin" id="aiDraw" data-i18n="aiDraw"></button><small class="note" data-i18n="aiDrawNote"></small>
+  </section>
+</main>
+<aside id="ad-slot" hidden></aside>
+<footer class="foot"><span data-i18n="foot"></span> <a href="https://github.com/djai32521/Sprite_Hop" target="_blank" rel="noopener">GitHub</a></footer>
+
+<dialog id="drawDlg"><div class="drawbox"><h2 data-i18n="drawTitle"></h2><p data-i18n="drawHint"></p>
+  <canvas id="padCv" width="480" height="480"></canvas>
+  <div class="dtools"><div id="inks"></div><input type="color" id="inkCol" value="#ff8a3d" aria-label="color"><input type="range" id="inkW" min="3" max="44" value="12" aria-label="width"></div>
+  <div class="dtools"><button class="btn sm" data-pen="pen" data-i18n="pen"></button><button class="btn sm" data-pen="fill" data-i18n="fill"></button><button class="btn sm" data-pen="eraser" data-i18n="eraser"></button><button class="btn sm" id="padUndo" data-i18n="undo"></button><button class="btn sm" id="padClear" data-i18n="clear"></button></div>
+  <div class="end"><button class="btn" id="padCancel" data-i18n="cancel"></button><button class="btn primary" id="padUse" data-i18n="use"></button></div></div></dialog>
+<dialog id="keyDlg"><form method="dialog"><h2 data-i18n="keyTitle"></h2><p data-i18n="keyHelp"></p>
+  <label class="lbl">API Key<input id="keyIn" type="password" placeholder="AIza..." autocomplete="off"></label>
+  <label class="lbl"><span data-i18n="model"></span><select id="modelSel"><option value="gemini-4-neon" data-i18n="mNeon"></option><option value="gemini-4-carbon" data-i18n="mCarbon"></option><option value="gemini-helium" data-i18n="mHelium"></option><option value="custom" data-i18n="mCustom"></option></select></label>
+  <input id="modelIn" data-i18n-ph="customPh" hidden>
+  <label class="lbl"><span data-i18n="imgModel"></span><input id="imgModelIn" placeholder="gemini-nano-banana-3"></label>
+  <div class="end"><button value="cancel" class="btn" data-i18n="cancel"></button><button id="keySave" value="ok" class="btn primary" data-i18n="save"></button></div></form></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="i18n.js"></script><script src="engine.js"></script><script src="samples.js"></script><script src="play.js"></script><script src="app.js"></script>
+</body>
+</html>

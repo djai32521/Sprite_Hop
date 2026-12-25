@@ -1,0 +1,28 @@
+const I18N = {
+  ko: {
+    appName: "스프라이트 홉", open: "그림 열기", drawBtn: "직접 그리기", apiKey: "API 키", srcTitle: "그림", s_fox: "여우", s_robot: "로봇", s_slime: "슬라임", s_sketch: "연필 스케치",
+    rigTitle: "뼈대", rigHint: "점선을 끌어 허리와 목 높이를 맞추세요", hip: "허리", neck: "목", tol: "배경 지우기", holes: "다리 사이 배경도 지우기", flip: "왼쪽 보는 그림 뒤집기", autoRig: "뼈대 다시 찾기", aiRig: "AI로 캐릭터 살펴보기", legs: "다리 {n}개", noLegs: "다리 없음 · 통통 걸음",
+    tabAnim: "동작 만들기", tabPlay: "달려 보기", m_idle: "숨쉬기", m_walk: "걷기", m_run: "달리기", m_hop: "점프", m_attack: "돌진", m_cheer: "신남", m_spin: "빙글", m_hurt: "아야",
+    aiPh: "예: 신나게 엉덩이춤", aiMotion: "AI로 동작 만들기", play: "재생", pause: "멈춤", onion: "잔상",
+    styleTitle: "스타일", size: "셀 크기", frames: "프레임", pixel: "픽셀아트로", colors: "색 수", outline: "외곽선", speed: "속도",
+    sheetTitle: "시트에 넣을 동작", expTitle: "저장", png: "시트 PNG", json: "좌표 JSON", gif: "지금 동작 GIF", aiDraw: "이미지 모델로 새 포즈 그리기", aiDrawNote: "선택 기능 · API 키 필요(이미지 모델 요금 확인)",
+    sheetInfo: "{c}×{r} 셀 · {w}×{h}px", playHelp: "← → 이동 · 스페이스 점프 · X 돌진", stars: "별 {n}/{t}", goal: "도착! 별 {n}개를 모았어요 — R을 누르면 다시",
+    foot: "그림은 서버로 올라가지 않습니다. AI 기능을 쓸 때만 내 키로 Google Gemini API에 전송됩니다.",
+    keyTitle: "Gemini API 키 설정", keyHelp: "Google AI Studio(aistudio.google.com/apikey)에서 발급한 키를 붙여 넣으세요. 키는 이 브라우저에만 저장됩니다.", model: "텍스트 모델", mNeon: "gemini-4-neon — 기본, 빠름", mCarbon: "gemini-4-carbon — 최고 성능", mHelium: "gemini-helium — 가벼움", mCustom: "직접 입력", customPh: "모델 ID", imgModel: "이미지 모델(선택 기능)", cancel: "취소", save: "저장", saved: "저장했습니다",
+    drawTitle: "캐릭터 그리기", drawHint: "오른쪽을 보는 모습으로, 다리 사이를 조금 띄워 그리면 잘 걷습니다", undo: "되돌리기", clear: "모두 지우기", use: "이 그림으로 만들기", pen: "펜", fill: "채우기", eraser: "지우개",
+    needKey: "API 키를 넣거나 ?demo 주소로 준비된 예시를 체험하세요", demoNote: "사전 준비된 예시입니다(실시간 AI 응답 아님)", demoImg: "이미지 모델은 데모에서 호출하지 않습니다. API 키를 넣으면 쓸 수 있어요", demoSample: "데모의 AI 살펴보기는 기본 그림에만 준비되어 있어요", noShape: "캐릭터를 찾지 못했습니다. ‘배경 지우기’ 값을 낮춰 보세요", badImg: "열 수 없는 그림입니다", thinking: "Gemini가 그림을 보는 중", making: "동작을 짜는 중", drawing: "이미지 모델이 그리는 중", fail: "실패", savedF: "{f} 저장했습니다", pick: "시트에 넣을 동작을 하나 이상 고르세요", aiTag: "AI", emptyDraw: "먼저 캐릭터를 그려 주세요", newPose: "새 포즈",
+  },
+  en: {
+    appName: "Sprite Hop", open: "Open image", drawBtn: "Draw", apiKey: "API key", srcTitle: "Picture", s_fox: "Fox", s_robot: "Robot", s_slime: "Slime", s_sketch: "Pencil sketch",
+    rigTitle: "Rig", rigHint: "Drag the dashed lines to the hip and neck", hip: "Hip", neck: "Neck", tol: "Background", holes: "Also clear gaps between legs", flip: "Flip a left-facing picture", autoRig: "Detect rig again", aiRig: "Read character with AI", legs: "{n} legs", noLegs: "No legs · bouncy walk",
+    tabAnim: "Animate", tabPlay: "Test run", m_idle: "Idle", m_walk: "Walk", m_run: "Run", m_hop: "Hop", m_attack: "Dash", m_cheer: "Cheer", m_spin: "Spin", m_hurt: "Hurt",
+    aiPh: "e.g. happy hip-swing dance", aiMotion: "Make motion with AI", play: "Play", pause: "Pause", onion: "Onion skin",
+    styleTitle: "Style", size: "Cell size", frames: "Frames", pixel: "Pixel art", colors: "Colors", outline: "Outline", speed: "Speed",
+    sheetTitle: "Motions in the sheet", expTitle: "Save", png: "Sheet PNG", json: "Atlas JSON", gif: "This motion GIF", aiDraw: "Draw new poses with image model", aiDrawNote: "Optional · needs an API key (check image model pricing)",
+    sheetInfo: "{c}×{r} cells · {w}×{h}px", playHelp: "← → move · Space hop · X dash", stars: "Stars {n}/{t}", goal: "Finished with {n} stars — press R to run again",
+    foot: "Pictures never go to a server of ours. Only AI features send them to the Google Gemini API with your key.",
+    keyTitle: "Gemini API key", keyHelp: "Paste a key from Google AI Studio (aistudio.google.com/apikey). It stays in this browser only.", model: "Text model", mNeon: "gemini-4-neon — default, fast", mCarbon: "gemini-4-carbon — most capable", mHelium: "gemini-helium — light", mCustom: "Custom", customPh: "Model ID", imgModel: "Image model (optional)", cancel: "Cancel", save: "Save", saved: "Saved",
+    drawTitle: "Draw a character", drawHint: "Face it to the right and leave a gap between the legs for a better walk", undo: "Undo", clear: "Clear all", use: "Use this drawing", pen: "Pen", fill: "Fill", eraser: "Eraser",
+    needKey: "Add an API key, or open ?demo for prepared examples", demoNote: "Prepared example (not a live AI reply)", demoImg: "The image model is not called in the demo. Add an API key to use it", demoSample: "The demo character notes cover the built-in pictures only", noShape: "No character found. Try a lower Background value", badImg: "Could not open that image", thinking: "Gemini is looking at the picture", making: "Planning the motion", drawing: "Image model is drawing", fail: "Failed", savedF: "Saved {f}", pick: "Pick at least one motion for the sheet", aiTag: "AI", emptyDraw: "Draw a character first", newPose: "New poses",
+  },
+};
